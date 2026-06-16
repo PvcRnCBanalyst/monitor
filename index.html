@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+  ================================================================
+  GATEWAY PVC MONITOR — RnCB
+  ================================================================
+  Archivo: index.html
+  Propósito: Redirigir a la GAS Web App de monitoreo PVC.
+  Hosting: GitHub Pages (https://PvcRnCBanalyst.github.io/monitor/)
+  ================================================================
+
+  CONFIGURACIÓN — editar solo esta sección:
+
+    DEPLOYMENT_ID → copiar de GAS:
+    Deploy → Manage deployments → URL /exec → segmento entre /s/ y /exec
+
+  URL de destino construida con workaround /a/~/ para Chrome Android
+  multicuenta. Ver: gas-webapp-chrome-android-multicuenta-investigacion.md
+
+  ================================================================
+  MANTENIMIENTO:
+  Si el Deployment ID cambia (nuevo deployment en GAS):
+    1. Copiar el nuevo ID desde GAS
+    2. Reemplazar el valor de DEPLOYMENT_ID abajo
+    3. Hacer commit — GitHub Pages actualiza en ~30 segundos
+    4. Los usuarios continúan usando la misma URL github.io
+  ================================================================
+  -->
+
+  <!-- ============================================================
+       CONFIGURACIÓN — MODIFICAR AQUÍ
+       ============================================================ -->
+  <script>
+    var DEPLOYMENT_ID = "AKfycbzj1A2ks35_ZvNMdtFVYL943qD8TzHzGgKYP5MgPDAZBhJEnQBfw4RD9AOKsUPkFSHQYw";
+    var GAS_URL = "https://script.google.com/a/~/macros/s/" + DEPLOYMENT_ID + "/exec";
+
+    // Redirect inmediato — replace() no añade esta página al historial
+    // El botón "Atrás" del usuario salta al sitio anterior al gateway
+    window.location.replace(GAS_URL);
+  </script>
+  <!-- ============================================================ -->
+
+  <!-- Fallback: meta-refresh para entornos sin JavaScript -->
+  <!-- IMPORTANTE: actualizar esta URL junto con DEPLOYMENT_ID arriba -->
+  <meta http-equiv="refresh"
+        content="0; url=https://script.google.com/a/~/macros/s/AKfycbzj1A2ks35_ZvNMdtFVYL943qD8TzHzGgKYP5MgPDAZBhJEnQBfw4RD9AOKsUPkFSHQYw/exec">
+
+  <title>PVC Monitor — RnCB</title>
+
+  <style>
+    /* Estilos mínimos — visible solo si el redirect falla */
+    body {
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+      color: #333;
+      text-align: center;
+      padding: 1rem;
+    }
+    a {
+      color: #0066cc;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #0066cc;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 1rem;
+    }
+    a:hover { background: #0066cc; color: white; }
+    p { margin: 0.5rem 0; }
+    .small { font-size: 0.85em; color: #666; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <!--
+    Este contenido solo es visible si JavaScript está desactivado
+    O si el redirect falla por cualquier razón.
+    En uso normal con Chrome Android, el usuario nunca ve esta página.
+  -->
+  <noscript>
+    <p>Redirigiendo a PVC Monitor...</p>
+    <a href="https://script.google.com/a/~/macros/s/AKfycbzj1A2ks35_ZvNMdtFVYL943qD8TzHzGgKYP5MgPDAZBhJEnQBfw4RD9AOKsUPkFSHQYw/exec">
+      Abrir PVC Monitor
+    </a>
+    <p class="small">
+      Si el enlace no funciona, contacta al administrador del sistema.
+    </p>
+  </noscript>
+
+  <!-- Contenido visible durante los milisegundos del redirect (rara vez visible) -->
+  <script>
+    // Si llegamos aquí, el redirect ya fue ejecutado arriba.
+    // Este bloque solo corre si location.replace() lanzó una excepción.
+    document.write(
+      '<p>Redirigiendo...</p>' +
+      '<a href="' + GAS_URL + '">Abrir PVC Monitor</a>'
+    );
+  </script>
+
+</body>
+</html>
